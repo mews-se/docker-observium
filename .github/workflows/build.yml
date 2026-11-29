@@ -97,6 +97,11 @@ jobs:
                   test -n "$cronpath"
                   docker exec poller su -s /bin/sh www-data -c "env -i PATH=$cronpath /opt/observium/observium-wrapper poller"
                   docker exec poller su -s /bin/sh www-data -c "env -i PATH=$cronpath env php -v" >/dev/null
+                  # deprecation notices end up in the container logs; show them, do not fail on them
+                  for c in web poller; do
+                      echo "$c deprecated: $(docker logs "$c" 2>&1 | grep -ci deprecated || true)"
+                      docker logs "$c" 2>&1 | grep -i deprecated | head -5 || true
+                  done
                   docker rm -f poller web db
                   docker network rm obs-test
 
