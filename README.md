@@ -2,7 +2,7 @@
 
 [![build](https://github.com/mews-se/docker-observium/actions/workflows/build.yml/badge.svg)](https://github.com/mews-se/docker-observium/actions/workflows/build.yml)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP_8.4-777BB4?logo=php&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP_8.5-777BB4?logo=php&logoColor=white)
 ![MariaDB](https://img.shields.io/badge/MariaDB-003545?logo=mariadb&logoColor=white)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
