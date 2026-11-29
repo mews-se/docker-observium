@@ -124,8 +124,10 @@ jobs:
                   if-no-files-found: error
                   retention-days: 1
 
+            # only main publishes; a run on any other ref stops after the smoke test
             - name: Push image by digest
               id: push
+              if: github.ref == 'refs/heads/main'
               uses: docker/build-push-action@v7
               with:
                   context: .
@@ -138,12 +140,14 @@ jobs:
                       OBSERVIUM_REFRESH=${{ github.run_id }}
 
             - name: Export digest
+              if: github.ref == 'refs/heads/main'
               run: |
                   mkdir -p /tmp/digests
                   digest="${{ steps.push.outputs.digest }}"
                   touch "/tmp/digests/${digest#sha256:}"
 
             - name: Upload digest
+              if: github.ref == 'refs/heads/main'
               uses: actions/upload-artifact@v7
               with:
                   name: digest-${{ matrix.arch }}
@@ -153,6 +157,7 @@ jobs:
 
     merge:
         needs: build
+        if: github.ref == 'refs/heads/main'
         runs-on: ubuntu-24.04
         permissions:
             packages: write
